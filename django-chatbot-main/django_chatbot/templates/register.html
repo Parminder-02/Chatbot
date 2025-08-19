@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block styles %}
+<style>
+  body {
+    background-color: #f0f0f0;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #555;
+    padding: 15px 30px;
+    color: white;
+    font-size: 20px;
+  }
+
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: auto;
+  }
+
+  .register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+    margin-top: -50px;
+  }
+
+  .card {
+    width: 50%;
+    min-width: 350px;
+    max-width: 500px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    background-color: white;
+  }
+
+  .card-header {
+    background-color: #555;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  .card-body {
+    padding: 30px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input[type=text],
+  input[type=password] {
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+  }
+
+  button[type=submit] {
+    background-color: #555;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  button[type=submit]:hover {
+    background-color: #000;
+    transform: scale(1.03);
+  }
+
+  .alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<div class="navbar">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="https://cdn.iconscout.com/icon/premium/png-256-thumb/chatbot-4547751-3762772.png" alt="Chatbot Logo" style="width: 30px; height: 30px;">
+    <strong>Chatbot App</strong>
+  </div>
+  
+</div>
+
+<!-- Register Form -->
+<div class="register-container">
+  <div class="card">
+    <div class="card-header">Register</div>
+    <div class="card-body">
+      {% if error_message %}
+        <div class="alert alert-danger" role="alert">{{ error_message }}</div>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="username">
+            <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="User Icon" style="width: 20px; height: 20px; margin-right: 8px;">
+            Username
+          </label>
+          <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon" style="width: 20px; height: 20px; margin-right: 8px;">
+            Email
+          </label>
+          <input type="text" class="form-control" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password1">
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" alt="Password Icon" style="width: 20px; height: 20px; margin-right: 8px;">
+            Password
+          </label>
+          <input type="password" class="form-control" id="password1" name="password1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password2">
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" alt="Confirm Password Icon" style="width: 20px; height: 20px; margin-right: 8px;">
+            Confirm Password
+          </label>
+          <input type="password" class="form-control" id="password2" name="password2" required>
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
