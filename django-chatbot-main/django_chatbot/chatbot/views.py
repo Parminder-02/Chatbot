@@ -12,7 +12,7 @@ from django.utils import timezone
 
 # Load environment variables
 load_dotenv()
-groq_api_key = os.getenv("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")
+groq_api_key = os.getenv('enter your api')
 
 # Initialize Groq client
 client = Groq(api_key=groq_api_key)
